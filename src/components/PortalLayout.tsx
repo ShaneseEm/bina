@@ -22,7 +22,7 @@ export default function PortalLayout() {
         <span className="absolute -right-20 top-[45%] h-80 w-80 rounded-full bg-white/70" />
         <span className="absolute bottom-[-6rem] left-1/3 h-64 w-64 rounded-[3rem] bg-[#ffb0cd] rotate-12" />
       </div>
-      <header className="sticky top-0 z-20 border-b-2 border-ink bg-white/60 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b-2 border-ink bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-md backdrop-saturate-150">
         <div className="mx-auto flex max-w-3xl items-start justify-between gap-2 px-4 py-3">
           <Link to="/" aria-label={t("home")}>
             <Logo />
