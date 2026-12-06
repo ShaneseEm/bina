@@ -29,8 +29,9 @@ export default function QuickExit({ compact = false }: { compact?: boolean }) {
   return (
     <button
       onClick={quickExit}
+      data-tour="exit"
       title={t("quickExitHint")}
-      className={`inline-flex items-center gap-1.5 rounded-2xl border-2 border-ink bg-red-600 font-extrabold text-white shadow-[0_3px_0_0_#1c1719] hover:bg-red-700 active:translate-y-[3px] active:shadow-none ${compact ? "px-3 py-2 text-sm" : "px-4 py-2.5"}`}
+      className={`inline-flex items-center gap-1.5 rounded-2xl border border-line bg-red-600 font-bold text-white shadow-sm hover:bg-red-700 active:scale-[0.97] ${compact ? "px-3 py-2 text-sm" : "px-4 py-2.5"}`}
     >
       <LogOut className="h-4 w-4" aria-hidden />
       {t("quickExit")}

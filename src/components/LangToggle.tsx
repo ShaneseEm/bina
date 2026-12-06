@@ -26,7 +26,7 @@ export default function LangToggle() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Language"
-        className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-ink bg-white/70 px-3 py-2 text-sm font-extrabold text-ink shadow-[0_3px_0_0_#1c1719] backdrop-blur active:translate-y-[3px] active:shadow-none"
+        className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-paper/70 px-3 py-2 text-sm font-bold text-ink shadow-sm backdrop-blur active:scale-[0.97]"
         data-testid="lang-toggle"
       >
         <Languages className="h-4 w-4" aria-hidden />
@@ -44,7 +44,7 @@ export default function LangToggle() {
                   setLang(l.id);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left font-bold ${uiLang === l.id ? "bg-pink" : "hover:bg-white/80"}`}
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left font-bold ${uiLang === l.id ? "bg-pink" : "hover:bg-paper/80"}`}
                 data-testid={`lang-${l.id}`}
               >
                 {l.label}

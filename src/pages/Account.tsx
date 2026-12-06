@@ -45,11 +45,11 @@ export default function Account() {
     <div className="space-y-5" data-testid="account">
       <BackLink />
       <section className="card flex items-center gap-4 p-5">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-pink text-2xl font-extrabold">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-line bg-pink text-2xl font-bold">
           {(profile.alias || "?").slice(0, 1).toUpperCase()}
         </span>
         <div>
-          <h1 className="text-2xl font-extrabold">{t("hello").replace("{name}", profile.alias || "—")}</h1>
+          <h1 className="text-2xl font-bold">{t("hello").replace("{name}", profile.alias || "—")}</h1>
           <p className="text-sm font-semibold text-muted">{t("signedIn")}</p>
           <p className="mt-1 inline-flex items-center gap-1 text-sm">
             <MapPin className="h-4 w-4" aria-hidden /> {regionName(profile.region ?? "unspecified", uiLang)}
@@ -60,7 +60,7 @@ export default function Account() {
 
       <section className="card space-y-3 p-4" data-testid="account-contacts">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-lg font-extrabold">
+          <h2 className="flex items-center gap-2 text-lg font-bold">
             <Users className="h-5 w-5" aria-hidden /> {t("regContacts").replace(/^\d\.\s*/, "")}
           </h2>
           {!editing && (
@@ -72,8 +72,8 @@ export default function Account() {
         {!editing ? (
           <ul className="grid gap-2 sm:grid-cols-2">
             {contacts.map((c, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-white/70 p-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-pink font-extrabold">{c.name.slice(0, 1).toUpperCase()}</span>
+              <li key={i} className="flex items-center gap-3 rounded-2xl border border-line bg-paper/70 p-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-pink font-bold">{c.name.slice(0, 1).toUpperCase()}</span>
                 <span className="min-w-0">
                   <span className="block truncate font-bold">
                     {c.name}
@@ -115,13 +115,13 @@ export default function Account() {
         <label className="flex items-start gap-3">
           <input
             type="checkbox"
-            className="mt-1 h-5 w-5 accent-[#1c1719]"
+            className="mt-1 h-5 w-5 accent-ink"
             checked={profile.shareLocation !== false}
             onChange={(e) => saveProfile({ ...profile, shareLocation: e.target.checked })}
             data-testid="account-location"
           />
           <span>
-            <span className="flex items-center gap-1.5 font-extrabold">
+            <span className="flex items-center gap-1.5 font-bold">
               <MapPin className="h-4 w-4" aria-hidden /> {t("locTitle")}
             </span>
             <span className="block text-sm text-muted">{t("locHint")}</span>
@@ -133,13 +133,13 @@ export default function Account() {
         <label className="flex items-start gap-3">
           <input
             type="checkbox"
-            className="mt-1 h-5 w-5 accent-[#1c1719]"
+            className="mt-1 h-5 w-5 accent-ink"
             checked={profile.notices !== false}
             onChange={(e) => saveProfile({ ...profile, notices: e.target.checked })}
             data-testid="account-notices"
           />
           <span>
-            <span className="flex items-center gap-1.5 font-extrabold">
+            <span className="flex items-center gap-1.5 font-bold">
               <Megaphone className="h-4 w-4" aria-hidden /> {tr(RT.noticesOpt)}
             </span>
             <span className="block text-sm text-muted">{tr(RT.noticesHint)}</span>
@@ -167,7 +167,7 @@ export default function Account() {
       </section>
 
       <section className="card space-y-2 p-4">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold">
+        <h2 className="flex items-center gap-2 text-lg font-bold">
           <Mic className="h-5 w-5" aria-hidden /> {t("acctWords")}
         </h2>
         <ul className="space-y-1.5">
@@ -185,7 +185,7 @@ export default function Account() {
         </Link>
       </section>
 
-      <button className="btn w-full bg-white/70 py-3.5 text-red-800 hover:bg-white" onClick={signOut} data-testid="sign-out">
+      <button className="btn w-full bg-paper/70 py-3.5 text-red-800 hover:bg-paper" onClick={signOut} data-testid="sign-out">
         <LogOut className="h-5 w-5" aria-hidden /> {t("signOut")}
       </button>
       <p className="flex items-center justify-center gap-1.5 text-xs text-muted">

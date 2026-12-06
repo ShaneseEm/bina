@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { Mic, ShieldCheck, Lock, Siren, Ambulance, Flame, Check } from "lucide-react";
 import { LANGS, useLang } from "../lib/i18n";
 import { loadProfile } from "../lib/voice";
@@ -17,15 +18,20 @@ const EXAMPLES = [
 export default function Welcome({ onSkip }: { onSkip: () => void }) {
   const { t, uiLang, setLang } = useLang();
   const navigate = useNavigate();
+  // Hide the desktop sidebar while she is on the welcome / sign-up screen.
+  useEffect(() => {
+    document.documentElement.dataset.welcome = "1";
+    return () => void delete document.documentElement.dataset.welcome;
+  }, []);
   return (
-    <div className="space-y-5" data-testid="welcome">
+    <div className="mx-auto max-w-3xl space-y-5" data-testid="welcome">
       <div className="grid grid-cols-2 gap-3">
         {LANGS.map(({ id, label }) => (
           <button
             key={id}
             onClick={() => setLang(id)}
             aria-pressed={uiLang === id}
-            className={`btn py-4 text-lg ${uiLang === id ? "bg-pink-strong" : "bg-white/70 backdrop-blur hover:bg-white"}`}
+            className={`btn py-4 text-lg ${uiLang === id ? "bg-pink-strong" : "bg-paper/70 backdrop-blur hover:bg-paper"}`}
             data-testid={`welcome-lang-${id}`}
           >
             {uiLang === id && <Check className="h-5 w-5 shrink-0" aria-hidden />}
@@ -35,15 +41,15 @@ export default function Welcome({ onSkip }: { onSkip: () => void }) {
       </div>
 
       <section className="card p-6">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-ink bg-red-600 text-white shadow-[0_4px_0_0_#1c1719]">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-red-600 text-white shadow-sm">
           <Mic className="h-8 w-8" aria-hidden />
         </span>
-        <h1 className="mt-4 text-3xl font-extrabold leading-tight">{t("wlTitle")}</h1>
+        <h1 className="mt-4 text-3xl font-bold leading-tight">{t("wlTitle")}</h1>
         <p className="mt-2 text-lg">{t("wlBody")}</p>
         <ul className="mt-5 space-y-2.5">
           {EXAMPLES.map(({ k, icon: Icon }) => (
-            <li key={k} className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-white/70 px-4 py-3 text-lg font-extrabold">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-pink">
+            <li key={k} className="flex items-center gap-3 rounded-2xl border border-line bg-paper/70 px-4 py-3 text-lg font-bold">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-pink">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               {t(k)}

@@ -1,8 +1,8 @@
-import { Phone, Siren, ShieldAlert } from "lucide-react";
+import { Phone, ShieldAlert } from "lucide-react";
 import { useLang } from "../lib/i18n";
 import { EMERGENCY } from "../lib/data";
 import BackLink from "../components/BackLink";
-import VoiceSOS from "../components/VoiceSOS";
+import VoiceSOS, { SOS } from "../components/VoiceSOS";
 
 export default function Emergency() {
   const { t, tr } = useLang();
@@ -10,22 +10,23 @@ export default function Emergency() {
     <div className="space-y-5">
       <BackLink />
       <VoiceSOS />
-      <section className="rounded-3xl bg-red-700 p-6 text-white">
-        <Siren className="h-8 w-8" aria-hidden />
-        <h1 className="mt-2 text-2xl font-bold">{t("emTitle")}</h1>
-        <p className="mt-2 text-red-50">{t("emBody")}</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <section className="card p-5" data-testid="em-numbers">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-red-800">
+          <Phone className="h-5 w-5" aria-hidden /> {tr(SOS.call)}
+        </h2>
+        <p className="mt-1 text-sm text-muted">{t("emBody")}</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
           {EMERGENCY.map((e) => (
-            <a key={e.number} href={`tel:${e.number}`} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-red-800 hover:bg-red-50">
-              <Phone className="h-6 w-6" aria-hidden />
+            <a key={e.number} href={`tel:${e.number}`} className="flex items-center gap-3 rounded-2xl border border-line bg-red-600 px-4 py-2.5 text-white shadow-sm hover:bg-red-700 active:scale-[0.97]">
+              <Phone className="h-5 w-5" aria-hidden />
               <span>
-                <span className="block text-sm font-semibold">{tr(e.label)}</span>
-                <span className="block text-2xl font-extrabold tracking-wide">{e.number}</span>
+                <span className="block text-xs font-semibold text-white/90">{tr(e.label)}</span>
+                <span className="block text-xl font-bold tracking-wide">{e.number}</span>
               </span>
             </a>
           ))}
         </div>
-        <p className="mt-4 text-xs text-red-100">{t("emVerify")}</p>
+        <p className="mt-3 text-xs text-muted">{t("emVerify")}</p>
       </section>
       <section className="card p-5">
         <h2 className="flex items-center gap-2 text-lg font-bold text-plum-900">

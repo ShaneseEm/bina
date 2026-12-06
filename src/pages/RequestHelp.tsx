@@ -78,7 +78,7 @@ export default function RequestHelp() {
                   key={s}
                   onClick={() => toggle(s)}
                   aria-pressed={on}
-                  className={`flex items-center gap-4 rounded-2xl border-2 bg-white p-4 text-left transition-colors ${
+                  className={`flex items-center gap-4 rounded-2xl border-2 bg-paper p-4 text-left transition-colors ${
                     on ? "border-plum-600 bg-plum-50" : "border-sand-200 hover:border-plum-300"
                   }`}
                 >
@@ -230,7 +230,7 @@ export default function RequestHelp() {
 
 function Radio({ checked, onChange, name, label }: { checked: boolean; onChange: () => void; name: string; label: string }) {
   return (
-    <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-3 ${checked ? "border-plum-600 bg-plum-50" : "border-sand-200 bg-white"}`}>
+    <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-3 ${checked ? "border-plum-600 bg-plum-50" : "border-sand-200 bg-paper"}`}>
       <input type="radio" name={name} checked={checked} onChange={onChange} className="h-4 w-4 accent-plum-700" />
       <span className="font-medium">{label}</span>
     </label>

@@ -33,7 +33,7 @@ export default function AreaNotices() {
     <div className="space-y-2">
       {mine.slice(0, 2).map((w) => (
         <section key={w.id} className="card space-y-2 border-red-800 p-4" data-testid="area-notice" role="status">
-          <p className="flex items-center gap-2 font-extrabold">
+          <p className="flex items-center gap-2 font-bold">
             <Megaphone className="h-5 w-5" aria-hidden /> {tr(RT.noticeTitle)} · {w.place}
           </p>
           <p className="text-sm">{w.text[uiLang]}</p>

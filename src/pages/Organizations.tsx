@@ -142,11 +142,11 @@ export default function Organizations() {
                 <span className="font-semibold text-ink">Operating cost covered</span>
                 <span className="font-bold tabular-nums text-plum-900">{coverage.toFixed(0)}%</span>
               </div>
-              <div className="mt-1.5 h-3 rounded-full bg-white">
+              <div className="mt-1.5 h-3 rounded-full bg-paper">
                 <div className={`h-full rounded-full ${coverage >= 100 ? "bg-emerald-600" : "bg-plum-600"}`} style={{ width: `${Math.min(100, coverage)}%` }} />
               </div>
             </div>
-            <p className="rounded-xl bg-white p-3 text-sm text-ink">
+            <p className="rounded-xl bg-paper p-3 text-sm text-ink">
               {gap > 0 ? (
                 <>
                   Gap of <strong>{fmt(gap)}</strong>/month — about <strong>{mediumEq}</strong> more medium-sized subscribers to break even.
@@ -167,7 +167,7 @@ export default function Organizations() {
             { icon: Lock, t: "Privacy by design", b: "No names or addresses. Case reference + PIN. Consent before sharing." },
             { icon: LayoutDashboard, t: "Measurable outcomes", b: "Partners see response times and referral completion — for funders, without case details." },
           ].map(({ icon: Icon, t, b }) => (
-            <div key={t} className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-sand-200">
+            <div key={t} className="flex gap-3 rounded-2xl bg-paper p-4 ring-1 ring-sand-200">
               <Icon className="h-6 w-6 shrink-0 text-plum-600" aria-hidden />
               <div>
                 <p className="font-bold text-ink">{t}</p>

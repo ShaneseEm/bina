@@ -33,14 +33,14 @@ export default function DangerCard() {
 
   const busy = rec.busy || sending;
   return (
-    <div className={`rounded-3xl border-2 border-ink p-4 shadow-[4px_4px_0_0_#1c1719] backdrop-blur-xl ${busy ? "bg-red-200/80" : "bg-red-50/75"}`} data-testid="danger-card">
+    <div className={`rounded-3xl border border-line p-4 shadow-sm backdrop-blur-xl ${busy ? "bg-red-200/80" : "bg-red-50/75"}`} data-testid="danger-card">
       <div className="flex items-center gap-4">
         <Link to="/emergency" className="flex flex-1 items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-white text-red-700">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-paper text-red-700">
             <Siren className="h-6 w-6" aria-hidden />
           </span>
           <span className="flex-1">
-            <span className="block text-xl font-extrabold text-red-900">{t("inDanger")}</span>
+            <span className="block text-xl font-bold text-red-900">{t("inDanger")}</span>
             <span className="block text-sm text-red-900/80" aria-live="polite">
               {sending ? `${t("alSent")}…` : rec.phase === "starting" ? t("getReady") : rec.busy ? t("vsListening") : t("dangerMicHint")}
             </span>
@@ -49,7 +49,7 @@ export default function DangerCard() {
         <MicButton size="sm" tone="red" busy={busy} level={rec.level} onClick={onMic} label={t("vsSay")} testId="home-mic" />
       </div>
       {note && !busy && (
-        <p className="mt-3 rounded-2xl border-2 border-ink bg-white/90 p-2.5 text-sm font-semibold text-red-900" data-testid="home-mic-note">
+        <p className="mt-3 rounded-2xl border border-line bg-paper/90 p-2.5 text-sm font-semibold text-red-900" data-testid="home-mic-note">
           {note}
         </p>
       )}

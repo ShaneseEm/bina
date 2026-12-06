@@ -19,11 +19,11 @@ export default function EmergencyAlerts({ org }: { org: string }) {
   const active = list.filter((a) => a.status === "active").length;
 
   return (
-    <section className={`overflow-hidden rounded-2xl border-2 ${active ? "border-red-300" : "border-sand-200"} bg-white`} data-testid="alerts-panel">
+    <section className={`overflow-hidden rounded-2xl border-2 ${active ? "border-red-300" : "border-sand-200"} bg-paper`} data-testid="alerts-panel">
       <header className={`flex items-center justify-between gap-2 px-4 py-3 ${active ? "bg-red-700 text-white" : "bg-sand-100 text-ink"}`}>
         <h2 className="flex items-center gap-2 font-bold">
           <BellRing className={`h-5 w-5 ${active ? "animate-pulse" : ""}`} aria-hidden /> Emergency alerts
-          {active > 0 && <span className="chip bg-white text-red-800">{active} active</span>}
+          {active > 0 && <span className="chip bg-paper text-red-800">{active} active</span>}
         </h2>
         <span className={`text-xs ${active ? "text-red-100" : "text-muted"}`}>Raised by survivors' voice safety words · last 24 h</span>
       </header>

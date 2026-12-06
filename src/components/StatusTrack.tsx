@@ -3,7 +3,7 @@ import { STATUSES, type StatusId } from "../lib/data";
 
 export const statusIcon = { received: Inbox, contact_attempted: PhoneCall, support_arranged: CalendarCheck, completed: CircleCheckBig } as const;
 export const statusStyle: Record<StatusId, string> = {
-  received: "bg-white text-ink ring-transparent",
+  received: "bg-paper text-ink ring-transparent",
   contact_attempted: "bg-plum-100 text-ink ring-transparent",
   support_arranged: "bg-pink text-ink ring-transparent",
   completed: "bg-emerald-100 text-emerald-900 ring-transparent",
@@ -31,8 +31,8 @@ export default function StatusTrack({ status, label }: { status: StatusId; label
             <div className="flex w-full items-center">
               <span className={`h-1 flex-1 ${i === 0 ? "opacity-0" : done ? "bg-ink" : "bg-sand-200"}`} />
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink text-xs font-extrabold ${
-                  done ? "bg-pink-strong text-ink" : "bg-white text-muted"
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-xs font-bold ${
+                  done ? "bg-pink-strong text-ink" : "bg-paper text-muted"
                 }`}
               >
                 {done ? <Check className="h-4 w-4" aria-hidden /> : i + 1}

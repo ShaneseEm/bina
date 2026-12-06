@@ -170,7 +170,7 @@ export default function Status() {
       </div>
 
       <button
-        className="btn w-full border border-red-200 bg-white text-red-800 hover:bg-red-50"
+        className="btn w-full border border-red-200 bg-paper text-red-800 hover:bg-red-50"
         onClick={() => {
           if (confirm(t("deleteConfirm"))) {
             deleteReferral(r.ref);

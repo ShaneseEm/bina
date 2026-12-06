@@ -20,7 +20,7 @@ export default function MicButton({
       disabled={busy}
       aria-label={label}
       data-testid={testId}
-      className={`relative flex ${dim} shrink-0 items-center justify-center rounded-full border-2 border-ink shadow-[0_5px_0_0_#1c1719] transition-[transform,box-shadow,background-color] duration-75 active:translate-y-[5px] active:shadow-none ${bg}`}
+      className={`relative flex ${dim} shrink-0 items-center justify-center rounded-full border border-line shadow-sm transition-[transform,box-shadow,background-color] duration-75 active:scale-[0.97] ${bg}`}
     >
       {busy && (
         <span

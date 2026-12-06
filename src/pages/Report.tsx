@@ -87,7 +87,7 @@ export default function Report() {
 
   const back = () => (step === 1 ? navigate(-1) : setStep(step - 1));
   const chip = (on: boolean) =>
-    `rounded-2xl border-2 border-ink px-3 py-2.5 text-left font-bold transition-transform active:translate-y-0.5 ${on ? "bg-pink shadow-[3px_3px_0_#1c1719]" : "bg-white/70 hover:bg-white"}`;
+    `rounded-2xl border border-line px-3 py-2.5 text-left font-bold transition-transform active:scale-[0.98] ${on ? "bg-pink shadow-sm" : "bg-paper/70 hover:bg-paper"}`;
 
   return (
     <div className="space-y-5" data-testid="report">
@@ -101,15 +101,15 @@ export default function Report() {
       </div>
       <div className="flex gap-1.5" aria-hidden>
         {[1, 2, 3, 4].map((i) => (
-          <span key={i} className={`h-3 flex-1 rounded-full border-2 border-ink ${i <= step ? "bg-pink" : "bg-white/60"}`} />
+          <span key={i} className={`h-3 flex-1 rounded-full border border-line ${i <= step ? "bg-pink" : "bg-paper/60"}`} />
         ))}
       </div>
 
       {step === 1 && (
         <section className="space-y-4">
           <header>
-            <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{tr(RT.title)}</p>
-            <h1 className="text-2xl font-extrabold">{tr(RT.q1)}</h1>
+            <p className="text-sm font-bold uppercase tracking-wide text-muted">{tr(RT.title)}</p>
+            <h1 className="text-2xl font-bold">{tr(RT.q1)}</h1>
             <p className="mt-1 text-muted">{tr(RT.q1hint)}</p>
           </header>
           <div className="grid grid-cols-2 gap-2">
@@ -121,7 +121,7 @@ export default function Report() {
           </div>
           <fieldset className="card space-y-2 p-4">
             <legend className="sr-only">{tr(RT.ongoing)}</legend>
-            <p className="font-extrabold">{tr(RT.ongoing)}</p>
+            <p className="font-bold">{tr(RT.ongoing)}</p>
             <div className="grid grid-cols-2 gap-2">
               <button className={chip(ongoing === true)} aria-pressed={ongoing === true} onClick={() => setOngoing(true)} data-testid="ongoing-yes">
                 {tr(RT.yes)}
@@ -131,7 +131,7 @@ export default function Report() {
               </button>
             </div>
             {ongoing && (
-              <Link to="/emergency" className="mt-2 flex items-center gap-2 rounded-2xl border-2 border-ink bg-red-700 p-3 text-sm font-bold text-white">
+              <Link to="/emergency" className="mt-2 flex items-center gap-2 rounded-2xl border border-line bg-red-700 p-3 text-sm font-bold text-white">
                 <Mic className="h-5 w-5 shrink-0" aria-hidden /> {tr(RT.dangerNow)}
               </Link>
             )}
@@ -144,10 +144,10 @@ export default function Report() {
 
       {step === 2 && (
         <section className="space-y-4">
-          <h1 className="text-2xl font-extrabold">{tr(RT.q2)}</h1>
+          <h1 className="text-2xl font-bold">{tr(RT.q2)}</h1>
           <fieldset className="card space-y-2 p-4">
             <legend className="sr-only">{tr(RT.whenQ)}</legend>
-            <p className="font-extrabold">{tr(RT.whenQ)}</p>
+            <p className="font-bold">{tr(RT.whenQ)}</p>
             <div className="grid grid-cols-2 gap-2">
               {WHEN.map((w) => (
                 <button key={w} className={chip(when === w)} aria-pressed={when === w} onClick={() => setWhen(w)} data-testid={`when-${w}`}>
@@ -158,7 +158,7 @@ export default function Report() {
           </fieldset>
           <fieldset className="card space-y-2 p-4">
             <legend className="sr-only">{tr(RT.placeQ)}</legend>
-            <p className="font-extrabold">{tr(RT.placeQ)}</p>
+            <p className="font-bold">{tr(RT.placeQ)}</p>
             <div className="grid grid-cols-2 gap-2">
               {PLACES.map((p) => (
                 <button key={p} className={chip(place === p)} aria-pressed={place === p} onClick={() => setPlace(p)} data-testid={`place-${p}`}>
@@ -188,7 +188,7 @@ export default function Report() {
               <input id="area" className="input" maxLength={60} value={area} onChange={(e) => setArea(e.target.value)} placeholder={t("areaPh")} autoComplete="off" />
             </div>
             {fix ? (
-              <p className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-ink bg-white/70 p-3 text-sm" data-testid="report-fix">
+              <p className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-paper/70 p-3 text-sm" data-testid="report-fix">
                 <MapPin className="h-4 w-4" aria-hidden />
                 <span className="font-bold">{tr(RT.locAdded)}</span>
                 <a href={mapsLink(fix)} target="_blank" rel="noreferrer" className="font-mono underline">
@@ -217,7 +217,7 @@ export default function Report() {
       {step === 3 && (
         <section className="space-y-4">
           <header>
-            <h1 className="text-2xl font-extrabold">{tr(RT.q3)}</h1>
+            <h1 className="text-2xl font-bold">{tr(RT.q3)}</h1>
             <p className="mt-1 text-muted">{tr(RT.q3hint)}</p>
           </header>
           <div className="grid gap-2">
@@ -225,7 +225,7 @@ export default function Report() {
               <ServiceToggle key={s} s={s} on={to.includes(s)} onClick={() => toggle(s)} lang={uiLang} />
             ))}
           </div>
-          <p className="font-extrabold">{tr(RT.alsoSupport)}</p>
+          <p className="font-bold">{tr(RT.alsoSupport)}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {SERVICES.map((s) => (
               <ServiceToggle key={s} s={s} on={to.includes(s)} onClick={() => toggle(s)} lang={uiLang} small />
@@ -233,7 +233,7 @@ export default function Report() {
           </div>
           <fieldset className="card space-y-2 p-4">
             <legend className="sr-only">{tr(RT.byQ)}</legend>
-            <p className="font-extrabold">{tr(RT.byQ)}</p>
+            <p className="font-bold">{tr(RT.byQ)}</p>
             <div className="grid grid-cols-2 gap-2">
               {BY.map((b) => (
                 <button key={b} className={chip(by === b)} aria-pressed={by === b} onClick={() => setBy(b)}>
@@ -243,7 +243,7 @@ export default function Report() {
             </div>
           </fieldset>
           <div className="card space-y-2 p-4">
-            <label className="font-extrabold" htmlFor="details">
+            <label className="font-bold" htmlFor="details">
               {tr(RT.details)}
             </label>
             <textarea id="details" className="input" rows={3} maxLength={400} value={details} onChange={(e) => setDetails(e.target.value)} />
@@ -253,10 +253,10 @@ export default function Report() {
           </div>
           <fieldset className="card space-y-2 p-4">
             <legend className="sr-only">{t("contact")}</legend>
-            <p className="font-extrabold">{t("contact")}</p>
+            <p className="font-bold">{t("contact")}</p>
             {(["check_ref", "safe_call"] as ContactPref[]).map((c) => (
-              <label key={c} className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-ink px-3 py-3 ${contact === c ? "bg-pink" : "bg-white/70"}`}>
-                <input type="radio" name="contact" checked={contact === c} onChange={() => setContact(c)} className="h-4 w-4 accent-[#1c1719]" />
+              <label key={c} className={`flex cursor-pointer items-center gap-3 rounded-2xl border border-line px-3 py-3 ${contact === c ? "bg-pink" : "bg-paper/70"}`}>
+                <input type="radio" name="contact" checked={contact === c} onChange={() => setContact(c)} className="h-4 w-4 accent-ink" />
                 <span className="font-semibold">{t(c === "check_ref" ? "ct_ref" : "ct_safe")}</span>
               </label>
             ))}
@@ -274,11 +274,11 @@ export default function Report() {
       {step === 4 && (
         <section className="space-y-4">
           <header>
-            <h1 className="text-2xl font-extrabold">{tr(RT.review)}</h1>
+            <h1 className="text-2xl font-bold">{tr(RT.review)}</h1>
             <p className="mt-1 text-muted">{tr(RT.reviewHint)}</p>
           </header>
           <div className="card space-y-1.5 p-4 text-sm">
-            <p className="text-lg font-extrabold">{tr(INCIDENTS.find((i) => i.id === type)!)}</p>
+            <p className="text-lg font-bold">{tr(INCIDENTS.find((i) => i.id === type)!)}</p>
             <p>
               {tr(RT[`when_${when!}`])} · {tr(RT[`place_${place!}`])}
             </p>
@@ -293,7 +293,7 @@ export default function Report() {
               const p = providerFor(s);
               return (
                 <li key={s} className="card flex items-center gap-3 p-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pink">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-pink">
                     <ServiceIcon service={s} className="h-5 w-5" />
                   </span>
                   <span>
@@ -306,11 +306,11 @@ export default function Report() {
               );
             })}
           </ul>
-          <p className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-white/70 p-3 text-sm">
+          <p className="flex items-start gap-2 rounded-2xl border border-line bg-paper/70 p-3 text-sm">
             <Megaphone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {tr(RT.helpsOthers)}
           </p>
           <label className="card flex cursor-pointer items-start gap-3 p-4">
-            <input type="checkbox" className="mt-1 h-5 w-5 accent-[#1c1719]" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="report-consent" />
+            <input type="checkbox" className="mt-1 h-5 w-5 accent-ink" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="report-consent" />
             <span>
               <span className="block font-semibold">{tr(RT.consent)}</span>
               <span className="block text-sm text-muted">{t("consentWithdraw")}</span>
@@ -333,16 +333,16 @@ function ServiceToggle({ s, on, onClick, small, lang }: { s: ServiceId; on: bool
       onClick={onClick}
       aria-pressed={on}
       data-testid={`to-${s}`}
-      className={`flex items-center gap-3 rounded-2xl border-2 border-ink p-3 text-left ${on ? "bg-pink shadow-[3px_3px_0_#1c1719]" : "bg-white/70 hover:bg-white"}`}
+      className={`flex items-center gap-3 rounded-2xl border border-line p-3 text-left ${on ? "bg-pink shadow-sm" : "bg-paper/70 hover:bg-paper"}`}
     >
-      <span className={`flex shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-white ${small ? "h-9 w-9" : "h-11 w-11"}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-xl border border-line bg-paper ${small ? "h-9 w-9" : "h-11 w-11"}`}>
         <ServiceIcon service={s} className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-extrabold">{t(`svc_${s}`)}</span>
+        <span className="block font-bold">{t(`svc_${s}`)}</span>
         {!small && <span className="block text-sm text-muted">{t(`svc_${s}_d`)} · {lang === "am" || lang === "ti" ? p.nameAm : p.name}</span>}
       </span>
-      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-ink ${on ? "bg-ink text-white" : "bg-white"}`}>
+      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line ${on ? "bg-ink text-paper" : "bg-paper"}`}>
         {on && <Check className="h-4 w-4" aria-hidden />}
       </span>
     </button>

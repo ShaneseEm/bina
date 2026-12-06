@@ -133,7 +133,7 @@ export default function VoiceSetup() {
         {step < DONE && (
           <div className="mt-3 flex gap-1.5" aria-label={`${t("step")} ${step + 1} ${t("of")} 5`}>
             {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className={`h-4 flex-1 rounded-full border-2 border-ink ${i <= step ? "bg-pink-strong" : "bg-white/60"}`} />
+              <span key={i} className={`h-4 flex-1 rounded-full border border-line ${i <= step ? "bg-pink-strong" : "bg-paper/60"}`} />
             ))}
           </div>
         )}
@@ -174,7 +174,7 @@ export default function VoiceSetup() {
               </label>
             </div>
           </details>
-          <p className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-emerald-50/80 p-3 text-sm text-emerald-950">
+          <p className="flex items-start gap-2 rounded-2xl border border-line bg-emerald-50/80 p-3 text-sm text-emerald-950">
             <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {t("vsPrivacy")}
           </p>
           <button className="btn-primary w-full py-4 text-lg" onClick={next} data-testid="next">
@@ -186,7 +186,7 @@ export default function VoiceSetup() {
       {/* Step 1 — trusted people + location */}
       {step === 1 && (
         <section className="space-y-4" data-testid="step-contacts">
-          <h2 className="flex items-center gap-2 text-xl font-extrabold">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
             <Users className="h-6 w-6" aria-hidden /> {t("regContacts")}
           </h2>
           <p className="text-muted">{t("regContactsHint")}</p>
@@ -194,7 +194,7 @@ export default function VoiceSetup() {
             {contacts.map((c, i) => (
               <li key={i} className="card space-y-2 p-3" data-testid={`contact-${i}`}>
                 <div className="flex items-center justify-between">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-pink font-extrabold">{i + 1}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-pink font-bold">{i + 1}</span>
                   {contacts.length > 1 && (
                     <button onClick={() => setContacts((cs) => cs.filter((_, k) => k !== i))} className="inline-flex items-center gap-1 text-sm font-bold text-red-800 hover:underline">
                       <X className="h-4 w-4" aria-hidden /> {t("ctRemove")}
@@ -224,9 +224,9 @@ export default function VoiceSetup() {
 
           <div className="card space-y-2 p-4">
             <label className="flex items-start gap-3">
-              <input type="checkbox" className="mt-1 h-5 w-5 accent-[#1c1719]" checked={shareLocation} onChange={(e) => setShareLocation(e.target.checked)} />
+              <input type="checkbox" className="mt-1 h-5 w-5 accent-ink" checked={shareLocation} onChange={(e) => setShareLocation(e.target.checked)} />
               <span>
-                <span className="flex items-center gap-1.5 font-extrabold">
+                <span className="flex items-center gap-1.5 font-bold">
                   <MapPin className="h-4 w-4" aria-hidden /> {t("locTitle")}
                 </span>
                 <span className="block text-sm text-muted">{t("locHint")}</span>
@@ -258,16 +258,16 @@ export default function VoiceSetup() {
           </div>
 
           <label className="card flex items-start gap-3 p-4">
-            <input type="checkbox" className="mt-1 h-5 w-5 accent-[#1c1719]" checked={notices} onChange={(e) => setNotices(e.target.checked)} data-testid="notices-opt" />
+            <input type="checkbox" className="mt-1 h-5 w-5 accent-ink" checked={notices} onChange={(e) => setNotices(e.target.checked)} data-testid="notices-opt" />
             <span>
-              <span className="flex items-center gap-1.5 font-extrabold">
+              <span className="flex items-center gap-1.5 font-bold">
                 <Megaphone className="h-4 w-4" aria-hidden /> {tr(RT.noticesOpt)}
               </span>
               <span className="block text-sm text-muted">{tr(RT.noticesHint)}</span>
             </span>
           </label>
 
-          {msg && <p className="rounded-2xl border-2 border-ink bg-amber-50/90 p-3 text-sm font-semibold text-amber-950">{msg}</p>}
+          {msg && <p className="rounded-2xl border border-line bg-amber-50/90 p-3 text-sm font-semibold text-amber-950">{msg}</p>}
           <button
             className="btn-primary w-full py-4 text-lg"
             onClick={() => {
@@ -299,7 +299,7 @@ export default function VoiceSetup() {
             <label className="mt-2 inline-flex items-center gap-2 text-sm text-muted">
               {t("change")}:
               <select
-                className="rounded-xl border-2 border-ink bg-white px-2 py-1 font-semibold"
+                className="rounded-xl border border-line bg-paper px-2 py-1 font-semibold"
                 value={word.action}
                 onChange={(e) => setWords((ws) => ws.map((w, k) => (k === wi ? { ...w, action: e.target.value as ActionId } : w)))}
               >
@@ -324,19 +324,19 @@ export default function VoiceSetup() {
                 </p>
               </>
             ) : (
-              <span className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-ink bg-emerald-500 text-white shadow-[0_5px_0_0_#1c1719]">
+              <span className="flex h-28 w-28 items-center justify-center rounded-full border border-line bg-emerald-500 text-white shadow-sm">
                 <Check className="h-14 w-14" aria-hidden />
               </span>
             )}
             <div className="flex gap-2" aria-label={`${word.takes.length}/${TAKES}`}>
               {Array.from({ length: TAKES }, (_, k) => (
-                <span key={k} className={`h-4 w-14 rounded-full border-2 border-ink ${k < word.takes.length ? "bg-emerald-500" : "bg-white/60"}`} />
+                <span key={k} className={`h-4 w-14 rounded-full border border-line ${k < word.takes.length ? "bg-emerald-500" : "bg-paper/60"}`} />
               ))}
             </div>
           </div>
 
           {msg && (
-            <div className="space-y-3 rounded-2xl border-2 border-ink bg-amber-50/90 p-3 text-sm text-amber-950">
+            <div className="space-y-3 rounded-2xl border border-line bg-amber-50/90 p-3 text-sm text-amber-950">
               <p className="flex items-start gap-2" data-testid="reg-error">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {msg}
               </p>
@@ -397,12 +397,12 @@ export default function VoiceSetup() {
 
           {(saved.contacts?.length ?? 0) > 0 && (
             <div className="card p-3" data-testid="done-contacts">
-              <p className="mb-2 flex items-center gap-1.5 text-sm font-extrabold">
+              <p className="mb-2 flex items-center gap-1.5 text-sm font-bold">
                 <Users className="h-4 w-4" aria-hidden /> {t("regContacts").replace(/^\d\.\s*/, "")}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {saved.contacts!.map((c, i) => (
-                  <span key={i} className="chip bg-white">
+                  <span key={i} className="chip bg-paper">
                     {c.name}
                     {c.relation ? ` · ${c.relation}` : ""}
                   </span>

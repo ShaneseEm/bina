@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode is a class on <html> (set from the theme toggle), not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Bina theme: light pink + ink. Neo-brutalist (thick ink borders, hard offset
  * shadows) with glass panels (translucent white + backdrop blur) and chunky,
@@ -31,6 +34,11 @@
   --color-pink: #ffb3cf;
   --color-pink-strong: #ff94bb;
   --color-teal-600: #0f766e;
+  /* surfaces (cards, buttons, inputs) and the hard offset shadow */
+  --color-paper: #ffffff;
+  --color-shadow: #1c1719;
+  --color-line: rgb(28 23 25 / 0.12);
+  --color-glow: rgb(155 61 99 / 0.10);
 }
 
 html,
@@ -44,37 +52,121 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 :focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 2px solid var(--color-pink-strong);
   outline-offset: 3px;
   border-radius: 10px;
 }
 
-/* Glass panel with an ink outline and a hard shadow. */
+/* Frosted glass panel: translucent surface, hairline border, soft shadow. */
 @utility card {
-  @apply rounded-3xl border-2 border-ink bg-white/55 shadow-[4px_4px_0_0_#1c1719] backdrop-blur-xl;
+  @apply rounded-3xl border border-line bg-paper/45 shadow-[0_8px_30px_var(--color-glow)] backdrop-blur-xl backdrop-saturate-150;
 }
 @utility glass {
-  @apply border-2 border-ink bg-white/55 backdrop-blur-xl;
+  @apply border border-line bg-paper/45 backdrop-blur-xl backdrop-saturate-150;
 }
-/* Chunky press-down button (sinks on tap). */
+/* Buttons: rounded, soft depth, small press feedback. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-ink px-4 py-3 text-base font-extrabold text-ink shadow-[0_4px_0_0_#1c1719] transition-[transform,box-shadow,background-color] duration-75 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0 disabled:active:shadow-[0_4px_0_0_#1c1719];
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-line px-4 py-3 text-base font-semibold text-ink shadow-sm transition-[transform,box-shadow,background-color] duration-150 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-sm disabled:active:scale-100;
 }
 @utility btn-primary {
-  @apply btn bg-pink hover:bg-pink-strong;
+  @apply btn border-transparent bg-pink hover:bg-pink-strong;
 }
 @utility btn-secondary {
-  @apply btn bg-white/70 backdrop-blur hover:bg-white;
+  @apply btn bg-paper/55 backdrop-blur-md hover:bg-paper/80;
 }
 @utility btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-base font-bold text-ink underline-offset-4 hover:bg-white/60 hover:underline;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-base font-semibold text-ink underline-offset-4 hover:bg-paper/50 hover:underline;
 }
 @utility input {
-  @apply w-full rounded-2xl border-2 border-ink bg-white/80 px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink;
+  @apply w-full rounded-2xl border border-line bg-paper/60 px-4 py-3 text-base text-ink backdrop-blur-md placeholder:text-muted/70 focus:border-pink-strong focus:bg-paper/85 focus:outline-none focus:ring-4 focus:ring-pink/40;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-bold text-ink;
+  @apply mb-1.5 block text-sm font-semibold text-ink;
 }
 @utility chip {
-  @apply inline-flex items-center gap-1 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-xs font-bold;
+  @apply inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold;
+}
+
+/* Desktop sidebar is hidden while the welcome / sign-up screen shows. */
+html[data-welcome] [data-testid="side-nav"] {
+  display: none;
+}
+
+/*
+ * Dark mode: dark chocolate brown. Same neo-brutalist look; ink becomes cream,
+ * surfaces become chocolate, pink deepens to rose so cream text stays readable.
+ */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #3d281f;
+  --color-shadow: #0f0805;
+  --color-line: rgb(246 230 218 / 0.14);
+  --color-glow: rgb(0 0 0 / 0.35);
+  --color-ink: #f6e6da;
+  --color-muted: #cfb6a4;
+  --color-pink: #a8436b;
+  --color-pink-strong: #be5480;
+  --color-plum-50: #4a3127;
+  --color-plum-100: #553a2e;
+  --color-plum-200: #6a4838;
+  --color-plum-300: #8a5e4b;
+  --color-sand-50: #3a261d;
+  --color-sand-100: #483025;
+  --color-sand-200: #5e4234;
+  --color-sand-300: #f6e6da;
+  --color-gold-300: #6e3f49;
+  --color-gold-500: #f6e6da;
+}
+html.dark,
+html.dark body {
+  background-color: #2a1a13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%23523629'/%3E%3C/svg%3E");
+}
+/* Dark text classes written for the light theme read as cream on chocolate. */
+html.dark :is(.text-plum-500, .text-plum-600, .text-plum-700, .text-plum-800, .text-plum-900, .text-plum-950) {
+  color: #f3d3c2;
+}
+html.dark :is(.text-red-700, .text-red-800, .text-red-900, .text-red-900\/80) {
+  color: #ffb4a6;
+}
+html.dark :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-900, .text-emerald-950) {
+  color: #9be3c4;
+}
+html.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950) {
+  color: #ffd38a;
+}
+html.dark :is(.text-sky-700, .text-sky-800, .text-sky-900) {
+  color: #a9d8ff;
+}
+/* Light tinted panels become dark tinted panels. */
+html.dark :is(.bg-red-50, .bg-red-100) {
+  background-color: #4a2320;
+}
+html.dark .bg-red-50\/75 {
+  background-color: rgb(74 35 32 / 0.75);
+}
+html.dark .bg-red-200\/80 {
+  background-color: rgb(110 40 36 / 0.85);
+}
+html.dark :is(.bg-amber-50, .bg-amber-100) {
+  background-color: #4a3818;
+}
+html.dark .bg-amber-50\/90 {
+  background-color: rgb(74 56 24 / 0.9);
+}
+html.dark :is(.bg-emerald-50, .bg-emerald-100) {
+  background-color: #1f3d2f;
+}
+html.dark .bg-emerald-50\/80 {
+  background-color: rgb(31 61 47 / 0.8);
+}
+html.dark .bg-sky-50 {
+  background-color: #1f3244;
+}
+html.dark :is(.border-red-200, .border-amber-200) {
+  border-color: #7a4a3c;
+}
+/* The dashboard sign-in backdrop: deepest chocolate instead of near-black. */
+html.dark .bg-plum-950 {
+  background-color: #1d110c;
 }

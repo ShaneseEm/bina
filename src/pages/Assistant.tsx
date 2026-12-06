@@ -145,7 +145,7 @@ function Options({ list, onPick }: { list: { id: string; label: string }[]; onPi
           key={o.id}
           onClick={() => onPick(o.id, o.label)}
           className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
-            o.id === "danger" ? "border-red-200 bg-white text-red-800 hover:bg-red-50" : "border-plum-200 bg-white text-plum-800 hover:bg-plum-50"
+            o.id === "danger" ? "border-red-200 bg-paper text-red-800 hover:bg-red-50" : "border-plum-200 bg-paper text-plum-800 hover:bg-plum-50"
           }`}
         >
           {o.label}
@@ -164,7 +164,7 @@ function DangerCard() {
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {EMERGENCY.slice(0, 2).map((e) => (
-          <a key={e.number} href={`tel:${e.number}`} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-red-800">
+          <a key={e.number} href={`tel:${e.number}`} className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-sm font-bold text-red-800">
             <Phone className="h-4 w-4" aria-hidden /> {tr(e.label)} {e.number}
           </a>
         ))}

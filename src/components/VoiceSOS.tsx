@@ -47,15 +47,28 @@ export default function VoiceSOS() {
 
   if (!profile)
     return (
-      <Link to="/voice-setup" className="card flex items-center gap-4 p-4 hover:border-plum-300" data-testid="voice-setup-cta">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-plum-100 text-plum-800">
-          <Mic className="h-6 w-6" aria-hidden />
-        </span>
-        <span className="flex-1">
-          <span className="block font-bold text-ink">{t("vsSetupCta")}</span>
-          <span className="block text-sm text-muted">{t("vsSub")}</span>
-        </span>
-      </Link>
+      <section className="card overflow-hidden" data-testid="voice-setup-cta">
+        <div className="space-y-4 bg-red-700 p-6 text-white">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-red-600 shadow-sm">
+            <Mic className="h-8 w-8" aria-hidden />
+          </span>
+          <h1 className="text-2xl font-bold">{tr(SOS.title)}</h1>
+          <ol className="space-y-2">
+            {SOS.steps.map((step, i) => (
+              <li key={i} className="flex gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-bold text-red-800">{i + 1}</span>
+                <span className="pt-0.5">{tr(step)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="p-4">
+          <Link to="/voice-setup" className="btn-primary w-full text-lg">
+            <Mic className="h-5 w-5" aria-hidden /> {tr(SOS.setup)}
+          </Link>
+          <p className="mt-2 text-center text-sm text-muted">{tr(SOS.setupSub)}</p>
+        </div>
+      </section>
     );
 
   const footer = (
@@ -138,11 +151,13 @@ export default function VoiceSOS() {
   return (
     <section className="card overflow-hidden" data-testid="voice-sos">
       <div className="flex flex-col items-center gap-3 p-6 text-center">
+        <h1 className="text-2xl font-bold text-red-800">{tr(SOS.title)}</h1>
         <MicButton tone="red" busy={rec.busy || sending} level={rec.level} onClick={listen} label={t("vsSay")} testId="sos-mic" />
         <p className="flex items-center gap-2 text-lg font-bold text-ink" aria-live="polite">
           {sending && <Loader className="h-5 w-5 animate-spin" aria-hidden />}
           {sending ? t("alSent") + "…" : rec.phase === "starting" ? t("getReady") : rec.busy ? t("vsListening") : t("vsSay")}
         </p>
+        <p className="max-w-md text-sm text-muted">{tr(SOS.how)}</p>
         {fail && !rec.busy && (
           <p className="text-sm text-muted" data-testid="sos-fail">
             {fail}
@@ -153,3 +168,57 @@ export default function VoiceSOS() {
     </section>
   );
 }
+
+const SOS = {
+  title: {
+    en: "In danger? Tap and speak.",
+    am: "አደጋ ላይ ነሽ? ተጫኚ እና ተናገሪ።",
+    om: "Balaa keessa jirta? Tuqiitii dubbadhu.",
+    ti: "ኣብ ሓደጋ ዲኺ? ጠውቂ እሞ ተዛረቢ።",
+  },
+  how: {
+    en: "Bina recognises your secret word on this phone (your voice is never uploaded), then alerts the right help and your trusted people with your exact location.",
+    am: "ቢና ሚስጥራዊ ቃልሽን በዚህ ስልክ ላይ ያውቀዋል (ድምፅሽ አይላክም)፣ ከዚያም ትክክለኛውን እርዳታ እና የምታምኛቸውን ሰዎች ከትክክለኛ አካባቢሽ ጋር ያሳውቃል።",
+    om: "Bina jecha kee iccitii bilbila kana irratti ni beeka (sagaleen kee hin ergamu), achiis gargaarsa sirrii fi namoota amanattu bakka ati jirtu sirrii wajjin beeksisa.",
+    ti: "ቢና ምስጢራዊ ቃልኪ ኣብዚ ስልኪ ይፈልጦ (ድምጽኺ ኣይለኣኽን)፡ ድሕሪኡ ንግቡእ ሓገዝን ንእተኣምንዮም ሰባትን ምስ ልክዕ ቦታኺ የፍልጥ።",
+  },
+  steps: [
+    {
+      en: "Tap the red microphone.",
+      am: "ቀዩን ማይክሮፎን ተጫኚ።",
+      om: "Maayikiroofoonii diimaa tuqi.",
+      ti: "ነቲ ቀይሕ ማይክሮፎን ጠውቒ።",
+    },
+    {
+      en: "Say your secret word: one for police, one for ambulance, one for emergency.",
+      am: "ሚስጥራዊ ቃልሽን ተናገሪ፦ አንዱ ለፖሊስ፣ አንዱ ለአምቡላንስ፣ አንዱ ለአደጋ ጊዜ።",
+      om: "Jecha kee iccitii dubbadhu: tokko poolisiif, tokko ambulaansiif, tokko balaa tasaaf.",
+      ti: "ምስጢራዊ ቃልኪ ተዛረቢ፦ ሓደ ንፖሊስ፡ ሓደ ንኣምቡላንስ፡ ሓደ ንህጹጽ ሓደጋ።",
+    },
+    {
+      en: "Bina recognises your voice and alerts help and your trusted people with your exact location.",
+      am: "ቢና ድምፅሽን አውቆ እርዳታን የምታምኛቸውን ሰዎች ከትክክለኛ አካባቢሽ ጋር ያሳውቃል።",
+      om: "Bina sagalee kee beekee gargaarsaa fi namoota amanattu bakka kee sirrii wajjin beeksisa.",
+      ti: "ቢና ድምጽኺ ፈሊጡ ንሓገዝን ንእተኣምንዮም ሰባትን ምስ ልክዕ ቦታኺ የፍልጥ።",
+    },
+  ],
+  setup: {
+    en: "Set up my secret word",
+    am: "ሚስጥራዊ ቃሌን አዘጋጅ",
+    om: "Jecha koo iccitii qopheessi",
+    ti: "ምስጢራዊ ቃለይ ኣዳሉ",
+  },
+  setupSub: {
+    en: "Takes about 2 minutes. You only do it once.",
+    am: "2 ደቂቃ ያህል ይወስዳል። አንድ ጊዜ ብቻ ነው።",
+    om: "Daqiiqaa 2 qofa fudhata. Al tokko qofa.",
+    ti: "ኣስታት 2 ደቒቕ ይወስድ። ሓንሳብ ጥራይ።",
+  },
+  call: {
+    en: "Can't speak? Call directly",
+    am: "መናገር አትችዪም? በቀጥታ ደውዪ",
+    om: "Dubbachuu hin dandeessu? Kallattiin bilbili",
+    ti: "ክትዛረቢ ኣይትኽእልን? ብቐጥታ ደውሊ",
+  },
+};
+export { SOS };

@@ -343,7 +343,7 @@ In danger: 991`,
               This screen imitates how a woman with a basic phone (no internet, no smartphone) could use Bina by dialling a short code. The code{" "}
               <span className="font-mono font-bold">{CODE}</span> is fictional. No SMS is sent and no call is made. Requests made here appear in the separate{" "}
               <Link to="/connect/ussd" className="font-bold underline">
-                USSD dashboard
+                USSD admin
               </Link>
               .
             </p>
@@ -391,7 +391,7 @@ In danger: 991`,
               <li>
                 Note the reference and PIN, then open the{" "}
                 <Link to="/connect/ussd" className="font-bold underline">
-                  USSD dashboard
+                  USSD admin
                 </Link>{" "}
                 to see the request.
               </li>

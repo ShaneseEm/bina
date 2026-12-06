@@ -36,7 +36,7 @@ export default function Privacy() {
           </p>
         ) : (
           <button
-            className="btn border border-red-200 bg-white text-red-800 hover:bg-red-50"
+            className="btn border border-red-200 bg-paper text-red-800 hover:bg-red-50"
             onClick={() => {
               if (confirm(t("deleteDemoConfirm"))) {
                 deleteAllDemoData();

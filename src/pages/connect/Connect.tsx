@@ -45,14 +45,14 @@ type Row = { r: Referral; it: ReferralItem };
 /** The two separate dashboards. Same component and styles; each only sees its own channel. */
 const CHANNELS: Record<Channel, { name: string; short: string; icon: typeof Globe; about: string; path: string }> = {
   web: {
-    name: "Web dashboard",
+    name: "Admin dashboard",
     short: "Web",
     icon: Globe,
     about: "Requests made on the Bina website / app, plus voice emergency alerts.",
     path: "/connect/web",
   },
   ussd: {
-    name: "USSD dashboard",
+    name: "USSD admin",
     short: "USSD",
     icon: Smartphone,
     about: "Requests made from basic phones by dialling *2462#. These women have no internet — contact them by a safe call.",
@@ -94,8 +94,8 @@ function SignIn({ channel, onIn }: { channel: Channel; onIn: (id: string) => voi
     else setErr(true);
   };
   return (
-    <div className="flex min-h-[calc(100vh-34px)] items-center justify-center bg-plum-950 px-4 py-10">
-      <form onSubmit={submit} className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl">
+    <div className="relative flex min-h-[calc(100vh-34px)] items-center justify-center px-4 py-10">
+      <form onSubmit={submit} className="card w-full max-w-md p-6">
         <Logo sub="Connect" />
         <ChannelSwitch channel={channel} />
         <h1 className="mt-5 text-xl font-bold text-ink">Provider sign-in · {CHANNELS[channel].name}</h1>
@@ -171,7 +171,7 @@ function Dashboard({ channel, org, onOut }: { channel: Channel; org: string; onO
 
   return (
     <div className="min-h-[calc(100vh-34px)]">
-      <header className="bg-plum-900 text-white">
+      <header className="border-b border-white/10 bg-[#1c1719]/85 text-white backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-4">
             <Logo light sub="Connect" />
@@ -201,7 +201,7 @@ function Dashboard({ channel, org, onOut }: { channel: Channel; org: string; onO
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="flex items-center gap-2 text-2xl font-extrabold text-ink" data-testid="dash-title">
+            <h1 className="flex items-center gap-2 text-2xl font-bold text-ink" data-testid="dash-title">
               {(() => {
                 const Icon = CHANNELS[channel].icon;
                 return <Icon className="h-6 w-6" aria-hidden />;
@@ -260,13 +260,13 @@ function Dashboard({ channel, org, onOut }: { channel: Channel; org: string; onO
                     ["all", "All", rows.length],
                   ] as const
                 ).map(([id, label, n]) => (
-                  <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`rounded-lg px-3 py-1.5 ${tab === id ? "bg-white text-plum-900 shadow-sm" : "text-muted hover:text-ink"}`}>
+                  <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`rounded-lg px-3 py-1.5 ${tab === id ? "bg-paper text-plum-900 shadow-sm" : "text-muted hover:text-ink"}`}>
                     {label} <span className="ml-1 text-xs text-muted">{n}</span>
                   </button>
                 ))}
               </div>
               {org === COORD && (
-                <select className="rounded-lg border border-sand-300 bg-white px-2 py-1.5 text-sm" value={svc} onChange={(e) => setSvc(e.target.value as ServiceId | "all")} aria-label="Filter by service">
+                <select className="rounded-lg border border-sand-300 bg-paper px-2 py-1.5 text-sm" value={svc} onChange={(e) => setSvc(e.target.value as ServiceId | "all")} aria-label="Filter by service">
                   <option value="all">All services</option>
                   {Object.entries(SVC_LABEL).map(([k, v]) => (
                     <option key={k} value={k}>
@@ -277,7 +277,7 @@ function Dashboard({ channel, org, onOut }: { channel: Channel; org: string; onO
               )}
               <label className="relative ml-auto">
                 <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-muted" aria-hidden />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search case ref" className="w-44 rounded-lg border border-sand-300 bg-white py-1.5 pl-8 pr-2 text-sm" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search case ref" className="w-44 rounded-lg border border-sand-300 bg-paper py-1.5 pl-8 pr-2 text-sm" />
               </label>
             </div>
             {shown.length === 0 ? (
@@ -298,7 +298,7 @@ function Dashboard({ channel, org, onOut }: { channel: Channel; org: string; onO
                             {isNew && <span className="chip bg-gold-300 text-plum-950">NEW</span>}
                             {r.urgency === "now" && <span className={`chip ring-1 ${URG.now.cls}`}>Urgent</span>}
                             {r.kind === "report" && r.incident && (
-                              <span className="chip border-2 border-ink bg-white" data-testid="row-report">
+                              <span className="chip border border-line bg-paper" data-testid="row-report">
                                 Report · {incidentName(r.incident.type)}
                               </span>
                             )}
@@ -359,7 +359,7 @@ function Detail({ row, onClose }: { row: Row; onClose: () => void }) {
             {SVC_LABEL[it.service]} → {p?.name}
           </p>
         </div>
-        <button onClick={onClose} className="rounded-lg p-1.5 text-muted hover:bg-white" aria-label="Close">
+        <button onClick={onClose} className="rounded-lg p-1.5 text-muted hover:bg-paper" aria-label="Close">
           <X className="h-5 w-5" aria-hidden />
         </button>
       </header>
@@ -367,8 +367,8 @@ function Detail({ row, onClose }: { row: Row; onClose: () => void }) {
         <StatusTrack status={it.status} label={(s) => ST_LABEL[s]} />
 
         {r.kind === "report" && r.incident && (
-          <div className="space-y-2 rounded-xl border-2 border-ink bg-white/70 p-3" data-testid="detail-incident">
-            <p className="text-sm font-extrabold">Incident report · {incidentName(r.incident.type)}</p>
+          <div className="space-y-2 rounded-xl border border-line bg-paper/70 p-3" data-testid="detail-incident">
+            <p className="text-sm font-bold">Incident report · {incidentName(r.incident.type)}</p>
             <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
               <Field k="When" v={WHEN[r.incident.when]} />
               <Field k="Where" v={PLACE[r.incident.place]} />
@@ -424,7 +424,7 @@ function Detail({ row, onClose }: { row: Row; onClose: () => void }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <select
                 aria-label="Set status"
-                className="rounded-lg border border-sand-300 bg-white px-2 py-1.5 text-sm"
+                className="rounded-lg border border-sand-300 bg-paper px-2 py-1.5 text-sm"
                 value=""
                 onChange={(e) => e.target.value && apply(e.target.value as StatusId)}
               >
@@ -566,7 +566,7 @@ function ContactSplit({ rows }: { rows: Row[] }) {
 function ChannelSwitch({ channel }: { channel: Channel }) {
   const all = useReferrals();
   return (
-    <nav aria-label="Dashboards" className="mt-4 inline-flex gap-1 rounded-2xl border-2 border-ink bg-white/70 p-1 backdrop-blur">
+    <nav aria-label="Dashboards" className="mt-4 inline-flex gap-1 rounded-2xl border border-line bg-paper/70 p-1 backdrop-blur">
       {(Object.keys(CHANNELS) as Channel[]).map((c) => {
         const { short, icon: Icon, path } = CHANNELS[c];
         const n = all.filter((r) => r.consent.shared && r.channel === c).length;
@@ -574,11 +574,11 @@ function ChannelSwitch({ channel }: { channel: Channel }) {
           <NavLink
             key={c}
             to={path}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-extrabold ${c === channel ? "border-2 border-ink bg-pink text-ink" : "text-ink hover:bg-white"}`}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold ${c === channel ? "border border-line bg-pink text-ink" : "text-ink hover:bg-paper"}`}
             data-testid={`switch-${c}`}
           >
             <Icon className="h-4 w-4" aria-hidden /> {short}
-            <span className="rounded-full bg-ink px-1.5 text-[11px] text-white">{n}</span>
+            <span className="rounded-full bg-ink px-1.5 text-[11px] text-paper">{n}</span>
           </NavLink>
         );
       })}

@@ -27,7 +27,7 @@ export default function AreaWarnings() {
     <section className="card space-y-4 p-4" data-testid="area-warnings">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-extrabold">
+          <h2 className="flex items-center gap-2 text-lg font-bold">
             <Megaphone className="h-5 w-5" aria-hidden /> Area safety notices
           </h2>
           <p className="max-w-2xl text-sm text-muted">
@@ -35,8 +35,8 @@ export default function AreaWarnings() {
             opted in. It names only the kind of incident, the town and where to get help, never a survivor or a case.
           </p>
         </div>
-        <label className="flex items-center gap-2 rounded-xl border-2 border-ink bg-white/70 px-3 py-2 text-sm font-bold">
-          <input type="checkbox" className="h-4 w-4 accent-[#1c1719]" checked={auto} onChange={(e) => setAutoSend(e.target.checked)} data-testid="warn-auto" />
+        <label className="flex items-center gap-2 rounded-xl border border-line bg-paper/70 px-3 py-2 text-sm font-bold">
+          <input type="checkbox" className="h-4 w-4 accent-ink" checked={auto} onChange={(e) => setAutoSend(e.target.checked)} data-testid="warn-auto" />
           Send automatically
           <span className="font-normal text-muted">{auto ? "" : "(you approve each one)"}</span>
         </label>
@@ -47,7 +47,7 @@ export default function AreaWarnings() {
           <h3 className="mb-2 text-sm font-bold">Repeat reports, last {WINDOW_DAYS} days</h3>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {watch.map((c) => (
-              <li key={c.key} className="rounded-xl border-2 border-ink bg-white/70 p-3 text-sm" data-testid="warn-cluster">
+              <li key={c.key} className="rounded-xl border border-line bg-paper/70 p-3 text-sm" data-testid="warn-cluster">
                 <p className="flex items-center gap-1 font-bold">
                   <MapPin className="h-4 w-4" aria-hidden /> {where(c.place, c.region)}
                 </p>
@@ -71,7 +71,7 @@ export default function AreaWarnings() {
       ) : (
         <ul className="space-y-2">
           {warnings.map((w) => (
-            <li key={w.id} className="rounded-xl border-2 border-ink bg-white/80 p-3" data-testid="warn-item">
+            <li key={w.id} className="rounded-xl border border-line bg-paper/80 p-3" data-testid="warn-item">
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="font-mono font-bold">{w.id}</span>
                 <span className="font-bold">
