@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Mic, ShieldCheck, Lock, Siren, Ambulance, Flame, Check } from "lucide-react";
 import { LANGS, useLang } from "../lib/i18n";
 import { loadProfile } from "../lib/voice";
+import RegGuide from "./RegGuide";
 
 const KEY = "sera.welcomed";
 export const needsWelcome = () => !localStorage.getItem(KEY) && !loadProfile();
@@ -25,7 +26,8 @@ export default function Welcome({ onSkip }: { onSkip: () => void }) {
   }, []);
   return (
     <div className="mx-auto max-w-3xl space-y-5" data-testid="welcome">
-      <div className="grid grid-cols-2 gap-3">
+      <RegGuide screen="welcome" />
+      <div className="grid grid-cols-2 gap-3" data-tour="langs">
         {LANGS.map(({ id, label }) => (
           <button
             key={id}

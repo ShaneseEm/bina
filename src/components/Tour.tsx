@@ -15,7 +15,8 @@ const EVT = "sera:tour";
 type L4 = Record<Lang, string>;
 
 /** Each step points at the first VISIBLE element matching one of its selectors. */
-const STEPS: { sel: string[]; title: L4; body: L4 }[] = [
+export type Step = { sel: string[]; title: L4; body: L4 };
+const STEPS: Step[] = [
   {
     sel: [],
     title: { en: "Welcome to Bina", am: "ወደ ቢና እንኳን ደህና መጣሽ", om: "Baga gara Bina dhufte", ti: "ናብ ቢና እንቋዕ ብደሓን መጻእኪ" },
@@ -128,32 +129,49 @@ const find = (sel: string[]) => {
 
 type Box = { top: number; left: number; width: number; height: number };
 
+/** Home-page tour (first visit; replayable from the footer). */
 export default function Tour() {
+  return <Coach storageKey={DONE} steps={STEPS} replay />;
+}
+
+/**
+ * Generic arrow guide. Shows `steps` once per device (remembered under
+ * `storageKey`); a step with no visible target is skipped.
+ */
+export function Coach({ storageKey, steps: all, replay = false }: { storageKey: string; steps: Step[]; replay?: boolean }) {
   const { tr } = useLang();
-  const [open, setOpen] = useState(() => !tourDone());
+  const [open, setOpen] = useState(() => !localStorage.getItem(storageKey));
+  const [ready, setReady] = useState(false);
   const [i, setI] = useState(0);
   const [box, setBox] = useState<Box | null>(null);
   const bubble = useRef<HTMLDivElement>(null);
   const [bh, setBh] = useState(190);
 
   // Steps whose target is not on screen (e.g. sidebar on phones) are skipped.
-  const steps = STEPS.filter((s) => !s.sel.length || find(s.sel));
+  const steps = ready ? all.filter((s) => !s.sel.length || find(s.sel)) : [];
   const step = steps[Math.min(i, steps.length - 1)];
   const last = i >= steps.length - 1;
 
   const close = useCallback(() => {
-    localStorage.setItem(DONE, "1");
+    localStorage.setItem(storageKey, "1");
     setOpen(false);
+  }, [storageKey]);
+
+  // Wait until the page has rendered so targets can be found.
+  useEffect(() => {
+    const id = setTimeout(() => setReady(true), 250);
+    return () => clearTimeout(id);
   }, []);
 
   useEffect(() => {
-    const replay = () => {
+    if (!replay) return;
+    const again = () => {
       setI(0);
       setOpen(true);
     };
-    window.addEventListener(EVT, replay);
-    return () => window.removeEventListener(EVT, replay);
-  }, []);
+    window.addEventListener(EVT, again);
+    return () => window.removeEventListener(EVT, again);
+  }, [replay]);
 
   // Scroll the target into view when the step changes.
   useEffect(() => {

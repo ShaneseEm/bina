@@ -10,6 +10,7 @@ import { RT } from "../lib/report-text";
 import { useVoiceRecorder } from "../components/useVoice";
 import MicButton from "../components/MicButton";
 import BackLink from "../components/BackLink";
+import RegGuide from "../components/RegGuide";
 
 const TAKES = 2;
 const DEFAULT_ACTIONS: ActionId[] = ["police", "ambulance", "fire"];
@@ -140,6 +141,11 @@ export default function VoiceSetup() {
       </header>
 
       {/* Step 0 — about you */}
+      {/* arrow guide for this screen (first time only) */}
+      {step === 0 && <RegGuide screen="about" />}
+      {step === 1 && <RegGuide screen="people" />}
+      {step >= 2 && step <= 4 && <RegGuide screen="word" />}
+      {step === DONE && saved && <RegGuide screen="done" />}
       {step === 0 && (
         <section className="space-y-4">
           <p className="text-muted">{t("regAboutHint")}</p>
