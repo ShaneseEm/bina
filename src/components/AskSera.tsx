@@ -4,10 +4,11 @@ import { MessageCircleQuestion, X, Send, Bot as BotIcon, BookOpen, ArrowRight, P
 import { useLang, type Key } from "../lib/i18n";
 import { DOCS, MIN_SCORE, searchWithContext, type Doc } from "../lib/kb";
 import { detectDanger } from "../lib/content";
+import { TALK, smallTalk, stripGreeting } from "../lib/smalltalk";
 
 type Msg =
   | { role: "user"; text: string }
-  | { role: "bot"; text: string; sources: string[]; kind: "ai" | "direct" | "maybe" | "none"; danger?: boolean };
+  | { role: "bot"; text: string; sources: string[]; kind: "ai" | "direct" | "maybe" | "none" | "chat"; danger?: boolean };
 
 const SUGGEST: Key[] = ["askQ1", "askQ2", "askQ3", "askQ4"];
 const docById = (id: string) => DOCS.find((d) => d.id === id);
@@ -61,7 +62,14 @@ export default function AskSera() {
     setExpanded(null);
     const history = [...msgs, { role: "user", text: q } as Msg];
     setMsgs(history);
-    const prev = [...msgs].reverse().find((m) => m.role === "user")?.text ?? "";
+    // Greetings, thanks, "who are you"... answer right away (no search, no AI call).
+    const talk = smallTalk(q);
+    if (talk) {
+      setMsgs((m) => [...m, { role: "bot", kind: "chat", text: TALK[talk][uiLang], sources: [], danger: detectDanger(q) }]);
+      return;
+    }
+    const query = stripGreeting(q); // "hi, how do I get help?" -> "how do I get help"
+    const prev = [...msgs].reverse().find((m) => m.role === "user" && !smallTalk(m.text))?.text ?? "";
     setBusy(true);
     let reply: Msg | null = null;
     try {
@@ -70,7 +78,10 @@ export default function AskSera() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           lang: uiLang,
-          messages: history.map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text })),
+          messages: history.map((m, i) => ({
+            role: m.role === "user" ? "user" : "assistant",
+            content: i === history.length - 1 ? query : m.text,
+          })),
         }),
       });
       const d = await r.json();
@@ -78,7 +89,7 @@ export default function AskSera() {
     } catch {
       /* offline */
     }
-    setMsgs((m) => [...m, reply ?? offlineAnswer(q, prev)]);
+    setMsgs((m) => [...m, reply ?? offlineAnswer(query, prev)]);
     setBusy(false);
   };
 
@@ -181,6 +192,15 @@ export default function AskSera() {
                   )}
                 </Bot>
               ),
+            )}
+            {msgs.at(-1)?.role === "bot" && (msgs.at(-1) as { kind: string }).kind === "chat" && !busy && (
+              <div className="flex flex-wrap gap-2 pl-9" data-testid="ask-chips">
+                {SUGGEST.map((k) => (
+                  <button key={k} onClick={() => ask(t(k))} className="rounded-full border-2 border-ink bg-white px-3 py-1.5 text-sm font-bold text-ink shadow-[0_2px_0_0_#1c1719] hover:bg-pink active:translate-y-0.5 active:shadow-none">
+                    {t(k)}
+                  </button>
+                ))}
+              </div>
             )}
             {busy && (
               <Bot>
