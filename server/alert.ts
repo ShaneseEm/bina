@@ -1,5 +1,6 @@
 import type { Plugin } from "vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { toE164 } from "../src/lib/phone";
 
 /**
  * POST /api/alert — deliver an emergency alert as SMS + voice call.
@@ -80,14 +81,14 @@ export async function handleWarn(req: IncomingMessage, res: ServerResponse) {
         if (!text("en")) return json(res, 400, { error: "empty" });
         const configured = !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM);
         if (!configured || process.env.WARN_SEND !== "1") return json(res, 200, { mode: "simulated", detail: "Area notices not enabled on the SMS gateway" });
-        const valid = (n: unknown) => /^\+?\d{9,15}$/.test(String(n));
         const to: { phone: string; body: string }[] = (process.env.WARN_TO ?? "")
           .split(",")
-          .map((x) => x.trim())
-          .filter(valid)
+          .map((x) => toE164(x))
+          .filter((x): x is string => !!x)
           .slice(0, 50)
           .map((phone) => ({ phone, body: text(process.env.WARN_LANG || "am") }));
-        if (b.own && valid(b.own.phone)) to.push({ phone: String(b.own.phone), body: text(b.own.lang) });
+        const own = b.own ? toE164(String(b.own.phone ?? "")) : null;
+        if (own && !to.some((x) => x.phone === own)) to.push({ phone: own, body: text(b.own?.lang) });
         if (!to.length) return json(res, 200, { mode: "simulated", detail: "No registered numbers configured (WARN_TO)" });
         const results = await Promise.allSettled(to.map((x) => twilio("Messages", { To: x.phone, From: process.env.TWILIO_FROM!, Body: x.body })));
         const ok = results.filter((r) => r.status === "fulfilled").length;
@@ -111,8 +112,9 @@ export async function handleAlert(req: IncomingMessage, res: ServerResponse) {
         const configured = !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM);
         const desk = ENV_FOR[action] ? process.env[ENV_FOR[action]] : undefined;
         const contacts = (Array.isArray(b.contacts) ? b.contacts : [])
-          .map((c) => String(c))
-          .filter((c) => /^\+?\d{9,15}$/.test(c))
+          .map((c) => toE164(String(c)))
+          .filter((c): c is string => !!c)
+          .filter((c, i, all) => all.indexOf(c) === i)
           .slice(0, 6);
         const contactsReal = configured && process.env.ALERT_ALLOW_TRUSTED === "1";
         const deliveries: Delivery[] = [];

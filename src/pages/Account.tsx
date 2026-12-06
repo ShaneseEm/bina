@@ -6,6 +6,8 @@ import { useLang } from "../lib/i18n";
 import { regionName } from "../lib/data";
 import { ACTIONS, MAX_CONTACTS, deleteProfile, saveProfile, useProfile, type Contact } from "../lib/voice";
 import BackLink from "../components/BackLink";
+import PhoneHint from "../components/PhoneHint";
+import { toE164 } from "../lib/phone";
 import { ACTION_ICON } from "./VoiceSetup";
 
 /**
@@ -18,6 +20,7 @@ export default function Account() {
   const profile = useProfile();
   const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
+  const [noticeDraft, setNoticeDraft] = useState<string | null>(null);
   const [draft, setDraft] = useState<Contact[]>([]);
   if (!profile) return <Navigate to="/" replace state={{ signedOut: true }} />;
   const contacts = profile.contacts ?? [];
@@ -28,8 +31,8 @@ export default function Account() {
   };
   const saveEdit = () => {
     const clean = draft
-      .filter((c) => c.name.trim() && c.phone.replace(/\D/g, "").length >= 7)
-      .map((c) => ({ name: c.name.trim(), relation: c.relation?.trim() || undefined, phone: c.phone.replace(/[^\d+]/g, "") }));
+      .filter((c) => c.name.trim() && toE164(c.phone))
+      .map((c) => ({ name: c.name.trim(), relation: c.relation?.trim() || undefined, phone: toE164(c.phone)! }));
     if (!clean.length) return;
     saveProfile({ ...profile, contacts: clean });
     setEditing(false);
@@ -90,7 +93,10 @@ export default function Account() {
               <div key={i} className="grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
                 <input className="input py-2" placeholder={t("ctName")} aria-label={t("ctName")} value={c.name} maxLength={30} onChange={(e) => setDraft((d) => d.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} />
                 <input className="input py-2" placeholder={t("ctRelation")} aria-label={t("ctRelation")} value={c.relation ?? ""} maxLength={24} onChange={(e) => setDraft((d) => d.map((x, k) => (k === i ? { ...x, relation: e.target.value } : x)))} />
-                <input className="input py-2" placeholder="+2519…" aria-label={t("ctPhone")} inputMode="tel" value={c.phone} maxLength={16} onChange={(e) => setDraft((d) => d.map((x, k) => (k === i ? { ...x, phone: e.target.value } : x)))} />
+                <div>
+                  <input className="input py-2" placeholder="0911 234 567" aria-label={t("ctPhone")} inputMode="tel" value={c.phone} maxLength={20} onChange={(e) => setDraft((d) => d.map((x, k) => (k === i ? { ...x, phone: e.target.value } : x)))} data-testid={`acc-phone-${i}`} />
+                  <PhoneHint value={c.phone} testId={`acc-phone-hint-${i}`} />
+                </div>
                 <button className="btn-ghost px-2 py-2 text-red-800" aria-label={t("ctRemove")} disabled={draft.length === 1} onClick={() => setDraft((d) => d.filter((_, k) => k !== i))}>
                   <X className="h-5 w-5" aria-hidden />
                 </button>
@@ -154,14 +160,16 @@ export default function Account() {
               id="notice-phone"
               className="input py-2"
               inputMode="tel"
-              maxLength={16}
-              placeholder="+2519…"
+              maxLength={20}
+              placeholder="0911 234 567"
               defaultValue={profile.noticePhone ?? ""}
+              onChange={(e) => setNoticeDraft(e.target.value)}
               onBlur={(e) => {
-                const v = e.target.value.replace(/[^\d+]/g, "");
-                if (v !== (profile.noticePhone ?? "")) saveProfile({ ...profile, noticePhone: v.length >= 9 ? v : undefined });
+                const v = toE164(e.target.value) ?? undefined;
+                if (v !== profile.noticePhone) saveProfile({ ...profile, noticePhone: v });
               }}
             />
+            <PhoneHint value={noticeDraft ?? profile.noticePhone ?? ""} testId="notice-phone-hint" />
           </div>
         )}
       </section>

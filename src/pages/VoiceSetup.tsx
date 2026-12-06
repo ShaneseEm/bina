@@ -11,6 +11,8 @@ import { useVoiceRecorder } from "../components/useVoice";
 import MicButton from "../components/MicButton";
 import BackLink from "../components/BackLink";
 import RegGuide from "../components/RegGuide";
+import PhoneHint from "../components/PhoneHint";
+import { toE164 } from "../lib/phone";
 
 const TAKES = 2;
 const DEFAULT_ACTIONS: ActionId[] = ["police", "ambulance", "fire"];
@@ -31,7 +33,8 @@ type Word = { action: ActionId; takes: Features[] };
  *   step 5  done: try a word, see the alert that would be sent
  */
 const DONE = 5;
-const validContact = (c: Contact) => c.name.trim().length > 0 && c.phone.replace(/\D/g, "").length >= 7;
+/** A contact counts once it has a name and a phone number we can text. */
+const validContact = (c: Contact) => c.name.trim().length > 0 && !!toE164(c.phone);
 export default function VoiceSetup() {
   const { t, lang, tr } = useLang();
   const existing = loadProfile();
@@ -84,7 +87,7 @@ export default function VoiceSetup() {
       region: region || "unspecified",
       area: area.trim() || undefined,
       msgLang,
-      contacts: contacts.filter(validContact).map((c) => ({ name: c.name.trim(), relation: c.relation?.trim() || undefined, phone: c.phone.replace(/[^\d+]/g, "") })),
+      contacts: contacts.filter(validContact).map((c) => ({ name: c.name.trim(), relation: c.relation?.trim() || undefined, phone: toE164(c.phone)! })),
       shareLocation,
       notices,
       noticePhone: existing?.noticePhone,
@@ -212,8 +215,11 @@ export default function VoiceSetup() {
                     onChange={(e) => setContacts((cs) => cs.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} data-testid={`ct-name-${i}`} />
                   <input className="input" placeholder={t("ctRelation")} aria-label={t("ctRelation")} maxLength={24} value={c.relation ?? ""} autoComplete="off"
                     onChange={(e) => setContacts((cs) => cs.map((x, k) => (k === i ? { ...x, relation: e.target.value } : x)))} />
-                  <input className="input" placeholder="+2519…" aria-label={t("ctPhone")} inputMode="tel" maxLength={16} value={c.phone} autoComplete="off"
-                    onChange={(e) => setContacts((cs) => cs.map((x, k) => (k === i ? { ...x, phone: e.target.value } : x)))} data-testid={`ct-phone-${i}`} />
+                  <div>
+                    <input className="input" placeholder="0911 234 567" aria-label={t("ctPhone")} inputMode="tel" maxLength={20} value={c.phone} autoComplete="off"
+                      onChange={(e) => setContacts((cs) => cs.map((x, k) => (k === i ? { ...x, phone: e.target.value } : x)))} data-testid={`ct-phone-${i}`} />
+                    <PhoneHint value={c.phone} testId={`ct-phone-hint-${i}`} />
+                  </div>
                 </div>
               </li>
             ))}
@@ -278,6 +284,8 @@ export default function VoiceSetup() {
             className="btn-primary w-full py-4 text-lg"
             onClick={() => {
               if (!contacts.some(validContact)) return setMsg(t("ctNeedOne"));
+              // Never drop a person silently: a half-filled or wrong number must be fixed (or the row removed).
+              if (contacts.some((c) => (c.name.trim() || c.phone.trim()) && !validContact(c))) return setMsg(tr(FIX_CONTACT));
               setContacts((cs) => cs.filter((c) => validContact(c) || cs.length === 1));
               next();
             }}
@@ -464,3 +472,10 @@ export function actionName(a: ActionId, tr: (l: Labels) => string) {
   if (a === "trusted") return tr(ACTIONS.trusted);
   return `${tr(ACTIONS[a])} ${ACTIONS[a].number}`;
 }
+
+const FIX_CONTACT = {
+  en: "One of your people has a missing name or a phone number we can't text. Fix it or remove that person.",
+  am: "ከሰዎችሽ አንዱ ስም የለውም ወይም መልእክት መላክ የማንችልበት ስልክ ቁጥር አለው። አስተካክዪው ወይም ያንን ሰው አስወግጂ።",
+  om: "Namoota kee keessaa tokko maqaa hin qabu ykn lakkoofsa bilbilaa ergaa itti erguu hin dandeenye qaba. Sirreessi ykn nama sana haqi.",
+  ti: "ሓደ ካብ ሰባትኪ ስም የብሉን ወይ መልእኽቲ ክንሰድደሉ ዘይንኽእል ቁጽሪ ስልኪ ኣለዎ። ኣዕርይዮ ወይ ነቲ ሰብ ኣልግስዮ።",
+};

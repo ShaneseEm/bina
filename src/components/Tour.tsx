@@ -4,13 +4,21 @@ import { useLang } from "../lib/i18n";
 import type { Lang } from "../lib/i18n";
 
 /**
- * First-visit guided tour: dims the page, spotlights one control at a time and
- * points at it with an arrow and a short explanation. Shown once per device
- * (after the welcome screen); "Show me around" in the footer replays it.
+ * Guided tour: dims the page, spotlights one control at a time and points at it
+ * with an arrow and a short explanation. Shown on the first visit and again
+ * whenever she comes back after an hour or more (she can always skip it);
+ * "Show me around" in the footer replays it.
  * Esc skips, arrow keys move. Quick exit stays usable underneath.
  */
 
 const DONE = "sera.tour.done";
+/** A guide comes back when she returns after this long (she can always skip it). */
+const AGAIN_MS = 60 * 60 * 1000;
+/** Stored value = when she last finished or skipped it. Old "1" values count as long ago. */
+const due = (key: string) => {
+  const at = Number(localStorage.getItem(key) || 0);
+  return !at || Date.now() - at > AGAIN_MS;
+};
 const EVT = "sera:tour";
 type L4 = Record<Lang, string>;
 
@@ -107,7 +115,7 @@ const UI = {
   of: { en: "of", am: "ከ", om: "keessaa", ti: "ካብ" },
 };
 
-export const tourDone = () => !!localStorage.getItem(DONE);
+export const tourDone = () => !due(DONE);
 /** Replay the tour (footer button). Goes home first if needed. */
 export function startTour() {
   localStorage.removeItem(DONE);
@@ -140,7 +148,7 @@ export default function Tour() {
  */
 export function Coach({ storageKey, steps: all, replay = false }: { storageKey: string; steps: Step[]; replay?: boolean }) {
   const { tr } = useLang();
-  const [open, setOpen] = useState(() => !localStorage.getItem(storageKey));
+  const [open, setOpen] = useState(() => due(storageKey));
   const [ready, setReady] = useState(false);
   const [i, setI] = useState(0);
   const [box, setBox] = useState<Box | null>(null);
@@ -153,7 +161,7 @@ export function Coach({ storageKey, steps: all, replay = false }: { storageKey: 
   const last = i >= steps.length - 1;
 
   const close = useCallback(() => {
-    localStorage.setItem(storageKey, "1");
+    localStorage.setItem(storageKey, String(Date.now()));
     setOpen(false);
   }, [storageKey]);
 

@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { regionName } from "./data";
 import { ACTIONS, type ActionId, type VoiceProfile } from "./voice";
 import { getFix, mapsLink, metres, nearestDesk, watchFix, type Fix } from "./location";
+import { toE164 } from "./phone";
 
 /**
  * Emergency alerts raised by a voice safety word. Like referrals, they live in
@@ -228,7 +229,9 @@ function locationUpdate(a: Alert, f: Fix) {
     : `Bina LOCATION UPDATE ${a.id}: ${a.alias} is now at GPS ${gps} (${time(Date.now())}).`;
 }
 
-const contactPhones = (p: VoiceProfile) => (p.contacts ?? []).map((c) => c.phone.replace(/[^\d+]/g, "")).filter(Boolean);
+/** Her contacts' numbers in international format (what the SMS gateway needs). */
+const contactPhones = (p: VoiceProfile) =>
+  (p.contacts ?? []).map((c) => toE164(c.phone)).filter((x): x is string => !!x);
 
 async function send(body: { action: ActionId; sms: string; voice: string; contacts: string[] }): Promise<Delivery[]> {
   try {

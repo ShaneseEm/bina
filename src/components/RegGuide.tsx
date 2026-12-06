@@ -1,8 +1,8 @@
 import { Coach, type Step } from "./Tour";
 
 /**
- * Arrow guides for registration: one short guide per screen, each shown once
- * per device. Wording is plain and reassuring (no real name needed, nothing is
+ * Arrow guides for registration: one short guide per screen, shown the first
+ * time and again after an hour away. Wording is plain and reassuring (no real name needed, nothing is
  * sent until she chooses).
  */
 const GUIDES: Record<"welcome" | "about" | "people" | "word" | "done", Step[]> = {
@@ -148,7 +148,7 @@ const GUIDES: Record<"welcome" | "about" | "people" | "word" | "done", Step[]> =
   ],
 };
 
-/** Arrow guide for one registration screen, shown once per device. */
+/** Arrow guide for one registration screen. */
 export default function RegGuide({ screen }: { screen: keyof typeof GUIDES }) {
   return <Coach key={screen} storageKey={`sera.tour.reg.${screen}`} steps={GUIDES[screen]} />;
 }
